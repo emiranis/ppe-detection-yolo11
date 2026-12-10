@@ -25,7 +25,12 @@ with st.expander("How does the app decide if an image is valid?"):
 
 @st.cache_resource
 def load_model():
-    return YOLO("best.pt")  # fine-tuned weights, not the original yolo11n.pt
+    # GitHub web upload has a size limit, so the weights are stored in two parts
+    weights = Path("best.pt")
+    if not weights.exists():
+        parts = sorted(Path("model").glob("best.pt.part*"))
+        weights.write_bytes(b"".join(p.read_bytes() for p in parts))
+    return YOLO(str(weights))  # fine-tuned weights, not the original yolo11n.pt
 
 
 model = load_model()
