@@ -2,7 +2,7 @@
 
 Deep Learning - Lab Assignment 2 (Vizja University) - Emir Anış
 
-**Live app:** _link will be added after deployment_
+**Live app:** https://ppe-detection-emir.streamlit.app
 
 ## Problem
 On construction sites workers must wear personal protective equipment (PPE) such as helmets and safety vests. The goal of this project is a web application that finds workers, their PPE and missing PPE in an uploaded photo. It shows bounding boxes, class labels, confidence scores, the number of objects per class and the inference time.
@@ -70,7 +70,7 @@ Tests in the notebook: a street photo with a bus, a photo of two men in suits, a
 ```
 app.py            Streamlit page
 detector.py       helper functions and the rule that rejects unrelated images
-best.pt           fine-tuned YOLO11n weights
+model/            fine-tuned YOLO11n weights (best.pt split in two parts because of the GitHub web upload limit; app.py joins them at start)
 requirements.txt  Python libraries (CPU version of PyTorch)
 packages.txt      system libraries needed by OpenCV on Streamlit Community Cloud
 samples/          three test images for the sample buttons
@@ -97,7 +97,13 @@ Then open http://localhost:8501 in the browser.
 The app is deployed on Streamlit Community Cloud from this repository (branch `main`, file `app.py`). No API keys or secrets are needed.
 
 ## Screenshots
-_Screenshots of the deployed app will be added to `images/`._
+Detection on a sample construction photo:
+
+![Detection](images/app_detection.jpg)
+
+An unrelated image (a screenshot of a web page) is rejected and no prediction is shown:
+
+![Rejection](images/app_rejection.jpg)
 
 ## Acknowledgements
 - Construction-PPE dataset by Ultralytics (CC BY 4.0)
